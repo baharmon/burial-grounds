@@ -1,0 +1,808 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper]{geometry}
+\usepackage{graphicx}
+\usepackage{fontspec}
+\usepackage{amsmath}
+\usepackage{xfrac,unicode-math}
+\setmainfont{IBM Plex Serif}
+\setmonofont[Scale=0.9]{IBM Plex Mono}
+\setmathfont{XITS Math}
+\usepackage{ccicons}
+\usepackage[
+backend=biber,
+block=space,
+defernumbers=true,
+datamodel=software,
+style=numeric,
+sorting=ydnt,
+natbib=true,
+bibencoding=utf8,
+abbreviate=false,
+url=true,
+doi=true,
+maxnames=36
+]{biblatex}
+\addbibresource{burial-grounds.bib}
+\usepackage{parskip}
+\usepackage{setspace}
+\usepackage{siunitx}
+\setlength\parindent{0pt}
+\usepackage{float}
+\usepackage[export]{adjustbox}
+\usepackage{wallpaper}
+\usepackage{pdfpages}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{parskip}
+\usepackage{setspace}
+\usepackage{ragged2e}
+\usepackage{microtype}
+\usepackage{paralist}
+\usepackage{siunitx}
+\usepackage{adjustbox}
+\setlength\parindent{0pt}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{caption}
+\captionsetup{
+labelfont=bf,
+justification=raggedright,
+singlelinecheck=false,
+width=\textwidth
+}
+\usepackage{wallpaper}
+\usepackage{pdfpages}
+\usepackage{xcolor}
+\usepackage{nameref}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkgray,
+    filecolor=darkgray,
+    urlcolor=darkgray,
+    citecolor=darkgray
+    }
+\urlstyle{same}
+\definecolor{light-gray}{RGB}{234,234,242}
+\usepackage{fix-cm}
+\usepackage{atbegshi}
+\usepackage{tocloft}
+\renewcommand{\cftsecleader}{\IndexDotfill}
+\usepackage{titlesec}
+
+% --------- CUSTOM ----------
+
+\makeatletter
+\newcommand*{\IndexDotfill}{\leavevmode \kern .3em \cleaders  \hbox to .44em {\hss \textcolor{gray}{$\cdot$} \hss} \hfill \kern \z@}
+\newcommand\HUGE{\@setfontsize\Huge{50}{60}}
+\newcommand{\globalcolor}[1]{%
+  \color{#1}\global\let\default@color\current@color
+}
+\setlength{\@fptop}{0pt}
+\makeatother
+
+\author{}
+\date{}
+
+\begin{document}
+
+\setlength\bibitemsep{0.75em}
+
+% ---------- COVER -----------
+
+\pagenumbering{gobble}
+\thispagestyle{empty}
+\globalcolor{white}
+
+\ThisCenterWallPaper{1}{images/spreads/alford-print.jpg}
+
+ \sffamily
+
+{\Huge \textbf{African American Burial Grounds}}
+
+\vspace*{0.5em}
+
+{\huge \textbf{in the Louisiana River Parishes}}\\
+
+\vspace*{2em}
+
+{\LARGE Brendan Harmon $\cdot$ Nicholas Serrano $\cdot$ Annicia Streete}\\
+
+\rmfamily
+
+\newpage
+
+% ---------- TITLE -----------
+
+\pagenumbering{gobble}
+\thispagestyle{empty}
+\globalcolor{black}
+
+{\Huge \textbf{African American Burial Grounds}}
+
+\vspace*{0.5em}
+
+{\huge \textbf{in the Louisiana River Parishes}}\\
+
+\vspace*{1em}
+
+{\Large Brendan Harmon $\cdot$ Nicholas Serrano $\cdot$ Annicia Streete}\\
+
+\texttt{\url{https://xyz.cct.lsu.edu}}\\
+
+\subsection*{Summary}
+This project aims to document African American burial grounds in the Louisiana River Parishes. The Louisiana River Parishes are scattered with hundreds of African American cemeteries dating back to the antebellum period when plantations lined both sides of the Mississippi River. This history of environmental racism continued into the 20th century as the region was favored for hazardous petrochemical production facilities. Today these cultural landscapes are threatened by industrial expansion, climate change, missing land-tenure records, and dwindling populations of descendant communities. Our team 3D scanned burial grounds and compiled a database of interactive, publicly accessible digital models to preserve the record of these cultural landscapes. The project leads are Annicia Streete, Brendan Harmon, and Nicholas Serrano. This research was funded by grants from the National Park Service's National Center for Preservation Technology and Training, the Architecture Research Centers Consortium, and Louisiana State University. This project was supported by the LSU Center for GeoInformatics and the LSU Coastal Ecosystem Design Studio. The dataset was released under the Creative Commons Zero public domain dedication.
+
+\subsection*{Citing}
+\fullcite{BurialGrounds}\\
+
+\subsection*{License}
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0}
+\ccLogo \thinspace
+\ccAttribution \thinspace
+
+\vfill
+
+\noindent
+\begin{minipage}{.48\textwidth}
+\centering
+\includegraphics[width=6.75cm]{images/logos/lsu.pdf}
+\end{minipage}%
+\hfill
+\begin{minipage}{.48\textwidth}
+\centering
+\includegraphics[width=3.75cm]{images/logos/uf.pdf}
+\end{minipage}
+
+\rmfamily
+
+\newpage
+
+% ------ CONTENTS -------
+
+\setcounter{tocdepth}{3}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\addtocontents{toc}{\cftpagenumbersoff{section}}
+\addtocontents{toc}{\vspace{1\baselineskip}}
+\addtocontents{toc}{\cftpagenumberson{section}}
+
+% ---------- INTRO -----------
+
+\section{Introduction}
+\label{sec:introduction}
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{images/intro/riverlake.jpg}
+\caption{Mt. Zion Riverlake Cemetery, Pointe Coupee Parish, Louisiana, 2024}
+\label{fig:intro-1}
+\end{figure}
+
+The burial grounds of enslaved African Americans and their descendants are an invaluable, but weakly preserved part of our cultural heritage (Figures~\ref{fig:intro-1}--\ref{fig:usgs-2}). In southern Louisiana, these burial grounds are typically clusters of concrete box graves or stone markers under a relict stand of old growth, heritage trees. Many of these sites on former plantations are undocumented, inaccessible, untended, or at risk of development. The cemeteries that remain are important cultural landscapes that make up a vital part of this region’s historical geography. 
+ 
+Traditional methods of historic preservation documentation in the United States developed out of, and adopted the techniques of, architectural practice using line drawings to record buildings. Landscapes, however, are infamously difficult to accurately represent in line drawings, and their character depends on experiential qualities of time and space. Cemeteries are even more complicated because they are not a singular object, but a composition of multiple elements that together with practices and rituals inform the cultural significance of the site. The character and context of these landscapes are essential parts of their stories.
+ 
+Landscapes are complex sites rich with cultural artifacts important to the humanities and can serve as a nexus for organizing our understanding of human relationships to nature and one another. Traditional analog methods of preservation documentation are wholly inadequate for recording such complex sites. Close-range remote sensing techniques such as airborne lidar, terrestrial laser scanning, and photogrammetric reconstruction can be used to document landscapes in more of their messy complexity. In recent years, point clouds -- sets of spatial coordinates -- from close-range remote sensing have emerged as a new medium for representing precisely landscape in its complexity \cite{Girot:2019}. Despite recent advances, however, it is still challenging to reconstruct landscapes using close-range remote sensing.  
+
+The aim of this project was to record extant burial grounds of enslaved African Americans and their descendants in the River Parishes of Louisiana. We rapidly surveyed eleven cemeteries in West Baton Rouge and Pointe Coupee parishes and documented one -- Alford Cemetery -- extensively with detailed reconstructions of every tomb. To do so, we developed a process for documenting these landscapes' spatial and aural character in high fidelity, immersive detail using close-range remote sensing, neural rendering, and spatial audio. When possible, we used open source software and open data formats for the sake of transparency, reproducibility, interoperability, and longevity. Our models can be viewed online as interactive point cloud visualizations at \url{https://xyz.cct.lsu.edu} and our dataset is archived online on Zenodo at \url{https://doi.org/10.5281/zenodo.17613647} under the Creative Commons Zero license. 
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{images/maps/usgs-bayou-sara.jpg}
+\caption{Detail with Alford and Chamberlin. United States Geological Survey, 1906,  Bayou Sara Quadrangle, Louisiana. Scale: 1:125000.}
+\label{fig:usgs-1}
+\end{figure}
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{images/maps/usgs-scotlandville.jpg}
+\caption{Detail with Mulatto Bend Benevolent Society Cemetery. 
+United States Geological Survey, 1954,  Scotlandville Quadrangle, Louisiana. 7.5 Minute Series.}
+\label{fig:usgs-2}
+\end{figure}
+
+\printbibliography[title={References}, keyword=intro, heading=subbibliography]
+
+\clearpage
+
+% --------  METHODS ---------
+
+\section{Methods}
+\label{sec:methods}
+
+Heritage sites around the world are being scanned to document their cultural heritage. While buildings and artifacts can be scanned effectively using close-range remote sensing, cultural landscapes are challenging to reconstruct due to their scale, complexity, and dynamism. While an uncrewed aerial system -- a drone in common parlance -- with lidar or imaging systems can rapidly capture a landscape from above, much of the landscape is likely to be occluded by plants, resulting in an incomplete reconstruction. Terrestrial laser scanners can capture some of what airborne sensors cannot, such as the understory of trees or the details of burial markers. Surveys with terrestrial laser scanners, however, are time consuming, logistically challenging, and can prove prohibitively expensive. Detailed reconstructions typically require dense sampling, especially in landscapes with dense vegetation or complex terrain, increasing the time, cost, and logistics of fieldwork. Close-range remote sensing techniques are sensitive to environmental factors such as wind, weather, and illumination which can cause noise and yield incomplete reconstructions. Emerging techniques for neural rendering \cite{Mildenhall:2021, Kerbl:2023}, however, can be used to rapidly reconstruct landscapes in high fidelity. 
+
+Most of the African American burial grounds in the River Parishes of Louisiana have been lost and those that remain are endangered. To document the spatial and aural character of cultural landscapes before they disappear, we collected lidar, soundscapes, and neural renderings. We used drone lidar to rapidly scan eleven cemeteries. We recorded ambisonic sound fields for eight cemeteries. We used neural renderings to record the tombs and burial markers for one site -- Alford Cemetery in West Baton Rouge Parish -- in high fidelity. These scans captured details including inscriptions, artificial flowers, the texture of concrete, lichen, and coats of peeling paint. We also experimented with 3D printing to create material artifacts for exhibitions that would also serve as physical archives of our scans. 
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{images/lidar/matrice.jpg}
+\caption{DJI Matrice 300 RTK L1 Lidar}
+\label{fig:matrice}
+\end{figure}
+
+\subsection{Lidar}
+\label{sec:lidar}
+
+We used a drone with lidar to rapidly survey eleven cemeteries at centimeter point sampling density so that we could preserve a record of the spatial conditions of these endangered landscapes (Figures \ref{fig:alford}, \ref{fig:alma}, \ref{fig:ashland}, \ref{fig:chamberlin}, \ref{fig:lady-of-knight}, \ref{fig:mulatto-bend}, \ref{fig:orange-grove}, \ref{fig:riverlake}, \ref{fig:silvery}, \ref{fig:st-catherine}, \& \ref{fig:united}). To survey the sites, we used a quadcopter with a real-time kinematic global navigation satellite system and a lidar sensor (Figure~\ref{fig:matrice}). With drone lidar, we were able to map inaccessible sites such as Chamberlin Cemetery that cannot legally be reached on foot. All of the sites were occluded by vegetation and many -- including Ashland, Chamberlin,  St. Catherine, and Silvery Cemeteries -- were completely overgrown. Because of the dense vegetation engulfing many of the cemeteries, we were not able to record all of the extant tombs and burial markers. Given the speed and altitude of the drone and the sampling rate of the sensor, we were able to capture the shape, but not the details of unoccluded tombs. While these aerial surveys captured only an incomplete record of the cemeteries, they document the cemeteries in context. They record the corduroy texture of the canefields (Figures \ref{fig:alford}, \ref{fig:alma}, \ref{fig:ashland}, \ref{fig:chamberlin}, \ref{fig:mulatto-bend}, \ref{fig:orange-grove}, \ref{fig:riverlake}, \ref{fig:silvery},  \& \ref{fig:st-catherine}), the earthworking and industrial operations (Figure~\ref{fig:mulatto-bend}), and the blue tarp clad roofs of storm-battered communities (Figure~\ref{fig:lady-of-knight} \& \ref{fig:united}) that surround the cemeteries. The surveys also demonstrate some of the risks, such as windthrow, that these cemeteries face. We flew over Alford Cemetery, for example, shortly after a storm to document the fallen trees and shattered vaults (Figure~\ref{fig:alford}). 
+
+\subsection{Soundscapes}
+\label{sec:soundscapes}
+
+To document the aural character of these cultural landscapes, we recorded spatial audio at eight of the burial grounds. We collected ambisonic recordings which capture a sound field, a sphere of sound ideal for immersive audio experiences such as virtual reality. This format encodes the direction, distance, and elevation of sound waves captured by an array of microphones. Soundscapes reproduced with ambisonics localize sound, recreating a realistic experience of hearing sounds from all directions \cite{Gerzon:1980}. Soundscapes can be visualized as spectrograms which show how frequency spectra evolve over time (Figures \ref{fig:alford-spectrogram}, \ref{fig:alma-spectrogram}, \ref{fig:ashland-spectrogram}, \ref{fig:chamberlin-spectrogram}, \ref{fig:lady-of-knight-spectrogram}, \ref{fig:mulatto-bend-spectrogram}, \ref{fig:orange-grove-spectrogram}, \& \ref{fig:united-spectrogram}).
+
+\subsection{Neural rendering}
+\label{sec:neural}
+
+Neural rendering techniques can be used to rapidly reconstruct challenging scenes such as landscapes in precise, immersive detail with only a camera (Figure~\ref{fig:nerf}).  We used two neural renderings techniques --neural radiance fields and 3D Gaussian splatting -- to reconstruct tombs and burial markers in high fidelity. Both of these are machine learning techniques for novel view synthesis -- for generating unseen views from an existing collection of views of a scene. These techniques can be used to reconstruct scenes in 3D from a sparse collection of images. A neural radiance field is a five dimensional function that represents a scene as a continuous volumetric field with variable density and emitted radiance \cite{Mildenhall:2021}. The function is approximated and then optimized by a neural network trained on a set of images. It is rendered by casting camera rays through the field and optimized by minimizing the difference between the rendered views and original images. While radiance fields were originally intended for rendering images or videos, they can also be exported as point clouds. 3D Gaussian splats can be trained faster and rendered in real-time \cite{Kerbl:2023}. With this technique, a scene is represented discretely as 3D volumetric Gaussians -- sets of mean spatial coordinates, anisotropic covariance, opacity, and spherical harmonics -- rather than a continuous field. Since this data structure can be rasterized efficiently with tile based splatting, it can be rendered at high resolution in real-time. While neural radiance fields can generate higher fidelity reconstructions, Gaussian splatting allows for real-time rendering. Therefore, we used neural radiance fields to reconstruct scenes for point cloud modeling and visualization (Figure \ref{fig:nerfstudio}), while we used 3D Gaussian splatting to create immersive, interactive, online experiences (Figure~\ref{fig:alford-splat}).
+
+To reconstruct tombs with neural rendering, we first captured imagery of tombs, then trained our neural renderings, and finally exported the results. We collected imagery in the field, taking a spiral of photos or video around each tomb. When tombs were tightly clustered, we captured them as an ensemble. At Alford Cemetery, we reconstructed 35 individual tombs and 16 ensembles. Then we used \texttt{nerfstudio}, a free and open source library for neural radiance fields \cite{Tancik:2023}, to process the imagery using structure from motion and multi-view stereo \cite{Schonberger:2016a, Schonberger:2016b}, train the Nerfacto and Splatfacto models, and export the results (Figure~\ref{fig:nerfstudio}). We used three metrics -- peak signal-to-noise ratio, structural similarity index measure \cite{Wang:2024}, and learned perceptual image patch similarity \cite{Zhang:2018} -- to quantitatively evaluate the quality of our reconstructions. 
+
+\begin{figure}[h]
+\includegraphics[width=0.32\textwidth]{images/nerfs/nerf-01.jpg} \thinspace
+\includegraphics[width=0.32\textwidth]{images/nerfs/nerf-02.jpg} \thinspace
+\includegraphics[width=0.32\textwidth]{images/nerfs/nerf-03.jpg} \thinspace
+\caption{Neural rendering}
+\label{fig:nerf}
+\end{figure}
+
+\subsection{Point clouds}
+\label{sec:clouds}
+
+We used neural renderings to create high fidelity reconstructions of tombs and burial markers for point cloud processing. These reconstructions captured details including inscriptions, decorations, and textures, but were marred by noise because they were captured in the wild with dynamic environmental conditions, so we used point cloud processing in \texttt{CloudCompare} \cite{GirardeauMontaut:2005} to isolate, clean, and color balance the tombs. First, dense point clouds with approximately 2 million points were sampled from the neural renderings using ray marching. We isolated individual tombs by manually segmenting the point clouds. Then we cleaned the point clouds using noise and statistical outlier removal algorithms, before manually segmented out any remaining noise. White points were removed with colorimetric segmentation and then each point cloud was color balanced. The point clouds were saved in common open formats including plain text \texttt{ply} format and binary \texttt{e57} \cite{Huber:2011}, \texttt{laz} \cite{Graham:2012, ASPRS:2017}, and \texttt{pcd} formats \cite{Rusu:2011}. The point clouds can be interactively viewed online using the \texttt{Potree} render engine (Schuetz 2015, Schuetz 2020) on our server \href{https://xyz.cct.lsu.edu/african-american-burial-grounds/}{xyz.cct.lsu.edu} (Figure~\ref{fig:alford-nerfs}). While the neural renderings approach photorealism, the point clouds, which we render as splats illuminated by eye-dome lighting, are a more abstract medium with a pointillistic aesthetic \cite{Harmon:2022} (Figure~\ref{fig:alford-splat}). 
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{images/nerfs/nerfstudio.jpg}
+\caption{Rendering a neural radiance field in \texttt{nerfstudio}}
+\label{fig:nerfstudio}
+\end{figure}
+
+\subsection{Digital fabrication}
+\label{sec:fabrication}
+
+As computational media, point clouds and neural renderings can represent heritage landscapes in high fidelity and can be shared online to reach a wide audience, but lack material presence. We use 3D printing to rematerialize these immaterial virtual artifacts, restoring physical form and material presence to our digital archive. These 3D printed artifacts are tactile, occupy space, have mass and texture, and interact with light. While computational media can reach a wide audience online, these 3D printed artifacts are an accessible, evocative medium for exhibitions in physical spaces such as galleries and museums. 
+
+We use a volumetric modeling process to prepare point clouds for 3D printing \cite{Harmon:2024}. While point clouds are simply a set of positional coordinates without form or volume, they can be modeled volumetrically as voxels, as 3D cells in a 3D raster grid. Point clouds are voxelized by sampling each cell of the grid to check whether any points are present. Cells containing points become cuboids, while cells without points remain voids. The detail of the resulting volumetric model depends upon the resolution of the 3D grid. Higher resolution grids preserve more spatial data, but too fine a grid will not fill the space between points. While lower resolution grids can effectively fill the space between points, when a grid is too coarse it looks blocky and loses important details. The marching cubes algorithm \cite{Lorensen:1987}, however, can be used to model a smoother, but still angular mesh from the voxel grid. To get even smoother results, we model spheroids composed of supersampled voxels around each point in the point cloud (Figure~\ref{fig:volumetric-modeling}). The resolution of the voxel grid can be tuned so that the spheroids are large enough to print with a given additive manufacturing technology. 
+
+Models with fine or overhanging geometry are challenging to 3D print. High fidelity reconstructions of landscapes are especially challenging to 3D print because plants have complex, fractal branching structures. Since tombs and markers in burial grounds are often engulfed in vegetation, printing these elements can involve many very small, overhanging parts. Many common types of 3D printing such as fused deposition modeling build scaffolded support structures to hold overhanging parts. It can be impractical to remove support structures from models with complex geometry when small parts are entangled in the scaffolding. There are 3D printing technologies, however, such as binder jetting, material jetting, and powder bed fusion that do not print support structures because parts are built in a bed of raw material. We used selective laser sintering with a polyamide and aluminum powder to print burial ground scenes with strong yet flexible parts, built without support structures (Figure~\ref{fig:alford-prints}). 
+
+\begin{figure}[h]
+\includegraphics[width=0.48\textwidth]{images/nerfs/splat-17-4.jpg} \thinspace
+\includegraphics[width=0.48\textwidth]{images/nerfs/alford-17-4.jpg}
+\caption{Neural rendering versus point cloud}
+\label{fig:alford-splat}
+\end{figure}
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{images/prints/volumetric-modeling-1.png}
+\caption{Volumetric modeling}
+\label{fig:volumetric-modeling}
+\end{figure}
+
+% ---------------------------------
+
+\printbibliography[title={References}, keyword=methods, heading=subbibliography]
+\clearpage
+
+% ---------------------------------
+
+\clearpage
+\
+\section{Burial Grounds}
+\label{sec:results}
+\thispagestyle{empty}
+\ThisCenterWallPaper{1}{images/maps/burial-grounds-map-3.pdf}
+\newpage
+
+% ---------------------------------
+
+\clearpage
+\
+\thispagestyle{empty}
+\ThisCenterWallPaper{1}{images/spreads/alford-lidar.jpg}
+\newpage
+\subsection{Alford}
+
+\begin{minipage}[t]{0.15\linewidth}
+\textbf{Location:}\\
+\textbf{Date:}\\
+\textbf{Media:}\\
+\\
+\\
+\textbf{Tech:}\\
+\\
+\\
+\\
+\end{minipage}
+\begin{minipage}[t]{0.85\linewidth}
+West Baton Rouge Parish\\
+2023-2024\\
+2 lidar point clouds\\
+51 neural renderings\\
+22 ambisonic recordings\\
+DJI Matrice 300 RTK with L1 Lidar\\
+Nikon D5600 \& Canon EOS 5DS R\\
+Nerfacto Huge \& Splatfacto Big\\
+Zoom H3-VR \& Tascam DR-70D\\
+\end{minipage}
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{images/lidar/alford-lidar-2024.jpg}
+\caption{Drone lidar, Alford Cemetery, 2024}
+\label{fig:alford}
+\end{figure}
+
+\begin{figure}[h]
+\includegraphics[width=1.05\textwidth, right]{images/spectrograms/alford-spectrogram.pdf}
+\caption{Mel-scaled spectrogram, Alford Cemetery, 2024}
+\label{fig:alford-spectrogram}
+\end{figure}
+
+\clearpage
+
+\begin{figure}[t]
+\begin{minipage}[t]{0.48\linewidth}
+\includegraphics[width=0.85\textwidth]{images/nerfs/alford-4-14.jpg}
+\includegraphics[width=0.85\textwidth]{images/nerfs/alford-9-11.jpg}
+\includegraphics[width=0.85\textwidth]{images/nerfs/alford-10-2.jpg}
+\end{minipage}
+\begin{minipage}[t]{0.48\linewidth}
+\includegraphics[width=0.85\textwidth]{images/nerfs/alford-14-4.jpg}
+\includegraphics[width=0.85\textwidth]{images/nerfs/alford-17-4.jpg}
+\includegraphics[width=0.85\textwidth]{images/nerfs/alford-17-6.jpg}
+\end{minipage}
+\caption{Point clouds, Alford Cemetery, 2025}
+\label{fig:alford-nerfs}
+\end{figure}
+\vfill
+
+% ---------------------------------
+
+\begin{figure}[t]
+\begin{minipage}[t]{0.48\linewidth}
+\includegraphics[width=\textwidth]{images/prints/alford-print-01.jpg}
+\includegraphics[width=\textwidth]{images/prints/alford-print-02.jpg}
+\includegraphics[width=\textwidth]{images/prints/alford-print-03.jpg}
+\includegraphics[width=\textwidth]{images/prints/alford-print-04.jpg}
+\end{minipage}
+\begin{minipage}[t]{0.48\linewidth}
+\includegraphics[width=\textwidth]{images/prints/alford-print-05.jpg}
+\includegraphics[width=\textwidth]{images/prints/alford-print-06.jpg}
+\includegraphics[width=\textwidth]{images/prints/alford-print-07.jpg}
+\includegraphics[width=\textwidth]{images/prints/alford-print-08.jpg}
+\end{minipage}
+\caption{3D Prints, Alford Cemetery, 2025}
+\label{fig:alford-prints}
+\end{figure}
+\vfill
+
+% ---------------------------------
+
+\clearpage
+\
+\thispagestyle{empty}
+\ThisCenterWallPaper{1}{images/spreads/alma-lidar.jpg}
+\newpage
+\subsection{Alma}
+
+\begin{minipage}[t]{0.15\linewidth}
+\textbf{Location:}\\
+\textbf{Date:}\\
+\textbf{Media:}\\
+\\
+\\
+\textbf{Tech:}\\
+\\
+\\
+\\
+\end{minipage}
+\begin{minipage}[t]{0.85\linewidth}
+Pointe Coupee Parish\\
+2024\\
+1 lidar point clouds\\
+14 ambisonic recordings\\
+DJI Matrice 300 RTK with L1 Lidar\\
+Zoom H3-VR \& Tascam DR-70D\\
+\end{minipage}
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{images/lidar/alma-lidar-2024.jpg}
+\caption{Drone lidar, Alma Cemetery, 2024}
+\label{fig:alma}
+\end{figure}
+
+\begin{figure}[h]
+\includegraphics[width=1.05\textwidth, right]{images/spectrograms/alma-spectrogram.pdf}
+\caption{Mel-scaled spectrogram, Alma Cemetery, 2024}
+\label{fig:alma-spectrogram}
+\end{figure}
+
+\clearpage
+
+% ---------------------------------
+
+\clearpage
+\
+\thispagestyle{empty}
+\ThisCenterWallPaper{1}{images/spreads/ashland-lidar.jpg}
+\newpage
+\subsection{Ashland}
+
+\begin{minipage}[t]{0.15\linewidth}
+\textbf{Location:}\\
+\textbf{Date:}\\
+\textbf{Media:}\\
+\\
+\\
+\textbf{Tech:}\\
+\\
+\\
+\\
+\end{minipage}
+\begin{minipage}[t]{0.85\linewidth}
+West Baton Rouge Parish\\
+2024\\
+1 lidar point clouds\\
+2 ambisonic recordings\\
+DJI Matrice 300 RTK with L1 Lidar\\
+Zoom H3-VR\\
+\end{minipage}
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{images/lidar/ashland-lidar-2024.jpg}
+\caption{Drone lidar, Ashland Cemetery, 2024}
+\label{fig:ashland}
+\end{figure}
+
+\begin{figure}[h]
+\includegraphics[width=1.05\textwidth, right]{images/spectrograms/ashland-spectrogram.pdf}
+\caption{Mel-scaled spectrogram, Ashland Cemetery, 2024}
+\label{fig:ashland-spectrogram}
+\end{figure}
+
+\clearpage
+
+% ---------------------------------
+
+\clearpage
+\
+\thispagestyle{empty}
+\ThisCenterWallPaper{1}{images/spreads/chamberlin-lidar.jpg}
+\newpage
+\subsection{Chamberlin}
+
+\begin{minipage}[t]{0.15\linewidth}
+\textbf{Location:}\\
+\textbf{Date:}\\
+\textbf{Media:}\\
+\\
+\\
+\textbf{Tech:}\\
+\\
+\\
+\\
+\end{minipage}
+\begin{minipage}[t]{0.85\linewidth}
+West Baton Rouge Parish\\
+2024\\
+1 lidar point clouds\\
+3 ambisonic recordings\\
+DJI Matrice 300 RTK with L1 Lidar\\
+Zoom H3-VR \& Tascam DR-70D\\
+\end{minipage}
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{images/lidar/chamberlin-lidar-2024.jpg}
+\caption{Drone lidar, Chamberlin Cemetery, 2024}
+\label{fig:chamberlin}
+\end{figure}
+
+\begin{figure}[h]
+\includegraphics[width=1.05\textwidth, right]{images/spectrograms/chamberlin-spectrogram.pdf}
+\caption{Mel-scaled spectrogram, Chamberlin Cemetery, 2024}
+\label{fig:chamberlin-spectrogram}
+\end{figure}
+
+\clearpage
+
+% ---------------------------------
+
+\clearpage
+\
+\thispagestyle{empty}
+\ThisCenterWallPaper{1}{images/spreads/lady-of-knight-lidar.jpg}
+\newpage
+\subsection{Lady of Knight}
+
+\begin{minipage}[t]{0.15\linewidth}
+\textbf{Location:}\\
+\textbf{Date:}\\
+\textbf{Media:}\\
+\\
+\textbf{Tech:}\\
+\\
+\\
+\\
+\end{minipage}
+\begin{minipage}[t]{0.85\linewidth}
+West Baton Rouge Parish\\
+2024\\
+1 lidar point clouds\\
+1 ambisonic recording\\
+DJI Matrice 300 RTK with L1 Lidar\\
+Zoom H3-VR\\
+\end{minipage}
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{images/lidar/lady-of-knight-lidar-2024.jpg}
+\caption{Drone lidar, Lady of Knight Cemetery, 2024}
+\label{fig:lady-of-knight}
+\end{figure}
+
+\begin{figure}[h]
+\includegraphics[width=1.05\textwidth, right]{images/spectrograms/lady-of-knight-spectrogram.pdf}
+\caption{Mel-scaled spectrogram, Lady of Knight Cemetery, 2024}
+\label{fig:lady-of-knight-spectrogram}
+\end{figure}
+
+\clearpage
+
+% ---------------------------------
+
+\clearpage
+\
+\thispagestyle{empty}
+\ThisCenterWallPaper{1}{images/spreads/mulatto-bend-lidar.jpg}
+\newpage
+\subsection{Mulatto Bend}
+
+\begin{minipage}[t]{0.15\linewidth}
+\textbf{Location:}\\
+\textbf{Date:}\\
+\textbf{Media:}\\
+\\
+\textbf{Tech:}\\
+\\
+\end{minipage}
+\begin{minipage}[t]{0.85\linewidth}
+West Baton Rouge Parish\\
+2024\\
+1 point cloud\\
+3 ambisonic recordings\\
+DJI Matrice 300 RTK with L1 Lidar\\
+Zoom H3-VR\\
+\end{minipage}
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{images/lidar/mulatto-bend-lidar-2024.jpg}
+\caption{Drone lidar, Mulatto Bend Cemetery, 2024}
+\label{fig:mulatto-bend}
+\end{figure}
+
+\begin{figure}[h]
+\includegraphics[width=1.05\textwidth, right]{images/spectrograms/mulatto-bend-spectrogram.pdf}
+\caption{Mel-scaled spectrogram, Mulatto Bend Cemetery, 2024}
+\label{fig:mulatto-bend-spectrogram}
+\end{figure}
+
+\clearpage
+
+% ---------------------------------
+
+\clearpage
+\
+\thispagestyle{empty}
+\ThisCenterWallPaper{1}{images/spreads/orange-grove-lidar.jpg}
+\newpage
+\subsection{Orange Grove}
+
+\begin{minipage}[t]{0.15\linewidth}
+\textbf{Location:}\\
+\textbf{Date:}\\
+\textbf{Media:}\\
+\\
+\textbf{Tech:}\\
+\\
+\end{minipage}
+\begin{minipage}[t]{0.85\linewidth}
+West Baton Rouge Parish\\
+2024\\
+1 point cloud\\
+9 ambisonic recordings\\
+DJI Matrice 300 RTK with L1 Lidar\\
+Zoom H3-VR \& Tascam DR-70D\\
+\end{minipage}
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{images/lidar/orange-grove-lidar-2024.jpg}
+\caption{Drone lidar, Orange Grove Cemetery, 2024}
+\label{fig:orange-grove}
+\end{figure}
+
+\begin{figure}[h]
+\includegraphics[width=1.05\textwidth, right]{images/spectrograms/orange-grove-spectrogram.pdf}
+\caption{Mel-scaled spectrogram, Orange Grove Cemetery, 2024}
+\label{fig:orange-grove-spectrogram}
+\end{figure}
+
+\clearpage
+
+% ---------------------------------
+
+\clearpage
+\
+\thispagestyle{empty}
+\ThisCenterWallPaper{1}{images/spreads/riverlake-lidar.jpg}
+\newpage
+\subsection{Mt. Zion Riverlake}
+
+\begin{minipage}[t]{0.15\linewidth}
+\textbf{Location:}\\
+\textbf{Date:}\\
+\textbf{Media:}\\
+\textbf{Tech:}\\
+\end{minipage}
+\begin{minipage}[t]{0.85\linewidth}
+Pointe Coupee Parish\\
+2024\\
+1 point cloud\\
+DJI Matrice 300 RTK with L1 Lidar\\
+\end{minipage}
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{images/lidar/riverlake-lidar-2024.jpg}
+\caption{Drone lidar, Mt. Zion Riverlake Cemetery, 2024}
+\label{fig:riverlake}
+\end{figure}
+
+\clearpage
+
+% ---------------------------------
+
+\clearpage
+\
+\thispagestyle{empty}
+\ThisCenterWallPaper{1}{images/spreads/silvery-lidar.jpg}
+\newpage
+\subsection{Silvery}
+
+\begin{minipage}[t]{0.15\linewidth}
+\textbf{Location:}\\
+\textbf{Date:}\\
+\textbf{Media:}\\
+\textbf{Tech:}\\
+\end{minipage}
+\begin{minipage}[t]{0.85\linewidth}
+West Baton Rouge Parish\\
+2024\\
+1 point cloud\\
+DJI Matrice 300 RTK with L1 Lidar\\
+\end{minipage}
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{images/lidar/silvery-lidar-2024.jpg}
+\caption{Drone lidar, Silvery Cemetery, 2024}
+\label{fig:silvery}
+\end{figure}
+
+\clearpage
+
+% ---------------------------------
+
+\clearpage
+\
+\thispagestyle{empty}
+\ThisCenterWallPaper{1}{images/spreads/st-catherine-lidar.jpg}
+\newpage
+\subsection{St. Catherine}
+
+\begin{minipage}[t]{0.15\linewidth}
+\textbf{Location:}\\
+\textbf{Date:}\\
+\textbf{Media:}\\
+\textbf{Tech:}\\
+\end{minipage}
+\begin{minipage}[t]{0.85\linewidth}
+West Baton Rouge Parish\\
+2024\\
+1 point cloud\\
+DJI Matrice 300 RTK with L1 Lidar\\
+\end{minipage}
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{images/lidar/st-catherine-lidar-2024.jpg}
+\caption{Drone lidar, St. Catherine Cemetery, 2024}
+\label{fig:st-catherine}
+\end{figure}
+
+\clearpage
+
+% ---------------------------------
+
+\clearpage
+\
+\thispagestyle{empty}
+\ThisCenterWallPaper{1}{images/spreads/united-lidar.jpg}
+\newpage
+\subsection{United Benevolent Society}
+
+\begin{minipage}[t]{0.15\linewidth}
+\textbf{Location:}\\
+\textbf{Date:}\\
+\textbf{Media:}\\
+\\
+\textbf{Tech:}\\
+\\
+\end{minipage}
+\begin{minipage}[t]{0.85\linewidth}
+West Baton Rouge Parish\\
+2024\\
+1 point cloud\\
+1 ambisonic recording\\
+DJI Matrice 300 RTK with L1 Lidar\\
+Zoom H3-VR\\
+\end{minipage}
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{images/lidar/united-lidar-2024.jpg}
+\caption{Drone lidar, United Benevolent Society Cemetery, 2024}
+\label{fig:united}
+\end{figure}
+
+\begin{figure}[h]
+\includegraphics[width=1.05\textwidth, right]{images/spectrograms/united-spectrogram.pdf}
+\caption{Mel-scaled spectrogram, United Benevolent Society Cemetery, 2024}
+\label{fig:united-spectrogram}
+\end{figure}
+
+\clearpage
+
+% -------  APPENDIX -------
+
+%\appendix
+
+% --------  DATASET ---------
+
+\section{Dataset}
+\label{sec:dataset}
+
+\nocite{*}
+\printbibliography[title={\ }, type=dataset, heading=subbibliography]
+
+% ---------  PAPERS ----------
+
+\section{Papers}
+\label{sec:papers}
+
+\printbibliography[title={\ }, keyword=paper, heading=subbibliography]
+
+% ---  PRESENTATIONS ---
+
+\section{Presentations}
+\label{sec:presentations}
+
+\printbibliography[title={\ }, keyword=presentation, heading=subbibliography]
+
+% ------- POSTERS -------
+
+\section{Poster}
+\label{sec:poster}
+
+\printbibliography[title={\ }, keyword=poster, heading=subbibliography]
+
+% ------- EXHIBITS --------
+
+\section{Exhibitions}
+\label{sec:exhibitions}
+
+\printbibliography[title={\ }, type=artwork, heading=subbibliography]
+
+% ------- ACKNOWLEDGMENTS -------
+
+\section{Acknowledgements}
+\label{sec:ack}
+
+We would like to thank Carlos Roman, Joseph Brooks, Cecil Chapman, Caroline Robertson, Graham Hargis, and Christos Baos for their work both in the field and in the lab. We thank the LSU National Organization of Minority Architecture Students and LSU Students for Historic Preservation for their support. We would also like to thank Debbie Martin for her tireless work to document and preserve endangered cemeteries in West Baton Rouge Parish. This project was funded by grants from the National Park Service's National Center for Preservation Technology and Training, the Architecture Research Centers Consortium, and Louisiana State University. This project was supported by the LSU Center for GeoInformatics  and the LSU Coastal Ecosystem Design Studio.
+
+% -----------------------------
+
+\end{document}
