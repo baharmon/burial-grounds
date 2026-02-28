@@ -14,7 +14,7 @@ This project aims to document African American burial grounds in the Louisiana R
 
 Please cite as:
 
-> Brendan Harmon, Nicholas Serrano, and Annicia Streete. African American Burial Grounds in the Louisiana River Parishes. Technical report. Version 1.0.0. National Park Service, Dec. 2025. DOI: 10.5281/zenodo.18009934
+> Brendan Harmon, Nicholas Serrano, and Annicia Streete. African American Burial Grounds in the Louisiana River Parishes. Technical report. Version 1.2.0. National Park Service, 2026. https://doi.org/10.5281/zenodo.18009933
 
 In BibTeX format:
 
@@ -22,11 +22,11 @@ In BibTeX format:
 @techreport{10.5281/zenodo.18009934,
 author = {Harmon, Brendan and Serrano, Nicholas and Streete, Annicia},
 title = {African American Burial Grounds in the Louisiana River Parishes},
-month = {12},
-year = {2025},
+month = {2},
+year = {2026},
 publisher = {Zenodo},
-version = {1.0.0},
-doi = {10.5281/zenodo.18009934},
+version = {1.2.0},
+doi = {10.5281/zenodo.18009933},
 institution = {National Park Service}
 }
 ```
